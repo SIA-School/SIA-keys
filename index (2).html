@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Keys</title>
+<style>
+:root{--bg:#eef0f2;--card:#fff;--tx:#1a2230;--mut:#667386;--bd:#d5dae1;--head:#1c2b3a;--ac:#b8862b;--ac2:#8a6317;--bad:#b3392d;--ok:#2d7a4f}
+@media(prefers-color-scheme:dark){:root{--bg:#10151b;--card:#18202a;--tx:#e6eaf0;--mut:#93a0b1;--bd:#2a3542;--head:#0b1016;--ac:#d9a845;--ac2:#e8c06a;--bad:#ef7b6e;--ok:#6fcf97}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:var(--head);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--ac)}
+header img{height:56px;width:auto;border-radius:6px}
+header h1{margin:0;font-size:1.4rem;font-weight:700;flex:1;outline:none}
+header h1[contenteditable=true]{border-bottom:1px dashed var(--ac)}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 12px;border-radius:6px}
+button:hover{border-color:var(--ac)}button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+button.pri{background:var(--ac);border-color:var(--ac);color:#1a1405;font-weight:600}
+button.del{color:var(--bad)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{padding:8px 14px;font-weight:600}
+.tab small{margin-left:8px;color:var(--mut);font-weight:400}
+.tab.on{background:var(--head);color:#fff;border-color:var(--head)}.tab.on small{color:#cbd3dd}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar input[type=search]{flex:1;min-width:160px}
+input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;width:100%}
+#sum{color:var(--mut);margin-bottom:8px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--bd)}
+th{background:var(--bg);font-size:.85rem;color:var(--mut)}
+td.n{width:90px}td input[type=number]{width:70px}
+.tot{font-weight:700}
+.staff{color:var(--ac2);font-weight:600}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--head);color:#fff;padding:10px 18px;border-radius:8px;display:none}
+.hide{display:none!important}
+</style></head><body>
+<header>
+ <img id="logo" src="logo.png" alt="" onerror="this.classList.add('hide')">
+ <h1 id="school">School Name</h1>
+ <button id="login">Owner login</button>
+</header>
+<main>
+ <div id="tabs"></div>
+ <div class="bar">
+  <input type="search" id="q" placeholder="Search key, room or notes">
+  <span id="tools" class="hide" style="display:flex;gap:8px;flex-wrap:wrap">
+   <button id="add">Add key</button>
+   <button id="imp">Import Excel</button>
+   <button id="dl">Download data.json</button>
+   <button id="save" class="pri">Save to GitHub</button>
+  </span>
+  <input type="file" id="file" accept=".xlsx,.xls,.csv" class="hide">
+ </div>
+ <div id="sum"></div>
+ <div class="wrap"><table id="t"></table></div>
+</main>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+// ====== SET THIS ONCE: your GitHub username and repository name ======
+const REPO="YOUR-USERNAME/YOUR-REPO", FILE="data.json";
+// ====================================================================
+const B=["10","6","12","25A","25B","15"];
+let D={school:"School Name",buildings:{}},cur=B[0],edit=false,q="";
+let tok=""; try{tok=localStorage.getItem("gh_tok")||""}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3200)};
+const fix=()=>B.forEach(b=>D.buildings[b]=D.buildings[b]||[]);
+
+async function load(){
+ try{const r=await fetch(FILE+"?t="+Date.now());D=await r.json()}catch(e){}
+ fix();render();
+ if(tok)login(true);
+}
+function render(){
+ $("#school").textContent=D.school;document.title=D.school+" – Keys";
+ $("#school").contentEditable=edit;
+ $("#tools").classList.toggle("hide",!edit);
+ $("#login").textContent=edit?"Log out":"Owner login";
+ $("#tabs").innerHTML=B.map(b=>`<button class="tab ${b==cur?"on":""}" data-b="${b}">Building ${b}<small>${D.buildings[b].length}</small></button>`).join("");
+ const rows=D.buildings[cur];
+ let box=0,st=0;rows.forEach(r=>{box+=+r.box||0;st+=+r.staff||0});
+ $("#sum").textContent=`Building ${cur}: ${rows.length} keys · ${box} copies in box · ${st} copies with staff`;
+ let h=`<tr><th>Key no.</th><th>Floor</th><th>Room / place</th><th>Total copies</th><th>Copies in box</th><th>Copies with staff</th><th>Notes</th>${edit?"<th></th>":""}</tr>`;
+ let shown=0;
+ rows.forEach((r,i)=>{
+  if(q&&!JSON.stringify(r).toLowerCase().includes(q))return;shown++;
+  const tot=(+r.box||0)+(+r.staff||0);
+  const c=(f,num)=>edit?`<td class="${num?"n":""}"><input data-i="${i}" data-f="${f}" value="${esc(r[f]??"")}" ${num?'type="number" min="0"':""}></td>`
+   :`<td class="${f=="staff"&&+r.staff>0?"staff":""}">${esc(r[f]??"")}</td>`;
+  h+=`<tr>${c("key")}${c("floor")}${c("room")}<td class="tot">${tot}</td>${c("box",1)}${c("staff",1)}${c("notes")}${edit?`<td><button class="del" data-del="${i}">Delete</button></td>`:""}</tr>`;
+ });
+ if(!shown)h+=`<tr><td colspan="8" class="empty">${edit?"No keys yet. Add a key or import an Excel sheet.":"No keys to show."}</td></tr>`;
+ $("#t").innerHTML=h;
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-b]");if(b){cur=b.dataset.b;render()}};
+$("#q").oninput=e=>{q=e.target.value.toLowerCase();render()};
+$("#t").oninput=e=>{
+ const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;
+ D.buildings[cur][i][f]=e.target.type=="number"?(+e.target.value||0):e.target.value;
+ const r=D.buildings[cur][i],tr=e.target.closest("tr");
+ tr.querySelector(".tot").textContent=(+r.box||0)+(+r.staff||0);
+};
+$("#t").onclick=e=>{const d=e.target.dataset.del;if(d!=null&&confirm("Delete this key?")){D.buildings[cur].splice(d,1);render()}};
+$("#school").oninput=e=>{if(edit)D.school=e.target.textContent};
+$("#add").onclick=()=>{D.buildings[cur].push({key:"",floor:"",room:"",box:1,staff:0,notes:""});render()};
+
+// ---- Owner login: only a GitHub token with write access to the repo can save ----
+async function login(silent){
+ if(edit){edit=false;tok="";try{localStorage.removeItem("gh_tok")}catch(e){}render();return}
+ if(!tok&&silent!==true)tok=prompt("Paste your GitHub token (owner only):")||"";
+ if(!tok)return;
+ try{
+  const r=await fetch("https://api.github.com/repos/"+REPO,{headers:{Authorization:"Bearer "+tok}});
+  const j=await r.json();
+  if(r.ok&&j.permissions&&j.permissions.push){edit=true;try{localStorage.setItem("gh_tok",tok)}catch(e){}render();if(silent!==true)toast("Edit mode on")}
+  else{tok="";try{localStorage.removeItem("gh_tok")}catch(e){}toast("This token cannot edit the repository")}
+ }catch(e){toast("Could not reach GitHub")}
+}
+$("#login").onclick=()=>login();
+
+async function save(){
+ const api=`https://api.github.com/repos/${REPO}/contents/${FILE}`,H={Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"};
+ try{
+  const g=await fetch(api,{headers:H});const sha=g.ok?(await g.json()).sha:undefined;
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(D,null,1))));
+  const p=await fetch(api,{method:"PUT",headers:H,body:JSON.stringify({message:"Update keys",content,sha})});
+  toast(p.ok?"Saved. Everyone sees the update in about a minute.":"Save failed: check the token and repository name");
+ }catch(e){toast("Save failed: no connection")}
+}
+$("#save").onclick=save;
+$("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download=FILE;a.click()};
+
+// ---- Excel import: any sheet, columns found by their headings (English or Arabic) ----
+$("#imp").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;const fr=new FileReader();
+ fr.onload=ev=>{
+  const wb=XLSX.read(ev.target.result,{type:"array"});let n=0;
+  wb.SheetNames.forEach(s=>{
+   const sheetB=B.includes(s.trim().toUpperCase())?s.trim().toUpperCase():cur;
+   XLSX.utils.sheet_to_json(wb.Sheets[s],{defval:""}).forEach(r=>{
+    const o={key:"",floor:"",room:"",box:0,staff:0,notes:""};let bld=sheetB;
+    for(const k in r){const l=k.toLowerCase(),v=r[k];
+     if(/build|مبنى/.test(l)){const m=String(v).trim().toUpperCase();if(B.includes(m))bld=m}
+     else if(/box|صندوق/.test(l))o.box=+v||0;
+     else if(/staff|with|موظف|مع/.test(l))o.staff=+v||0;
+     else if(/floor|دور|طابق/.test(l))o.floor=v;
+     else if(/room|place|location|غرفة|مكان|موقع/.test(l))o.room=v;
+     else if(/note|ملاح/.test(l))o.notes=v;
+     else if(/key|number|no|رقم|مفتاح/.test(l))o.key=v;}
+    if(o.key!==""||o.room!==""){D.buildings[bld].push(o);n++}
+   });
+  });
+  e.target.value="";render();toast(n+" keys imported. Press Save to GitHub to keep them.");
+ };
+ fr.readAsArrayBuffer(f);
+};
+load();
+</script></body></html>
