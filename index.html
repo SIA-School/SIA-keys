@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>S.I.A. School Keys</title>
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fb,#0d1622);--card:light-dark(#fff,#142233);--ink:light-dark(#10223a,#e6eef7);--mut:light-dark(#5b6b80,#94a6bb);--line:light-dark(#dbe5ee,#24364b);--navy:#173f73;--link:light-dark(#173f73,#8cc4f0);--sky:light-dark(#d7ecf7,#1b3550);--amb:light-dark(#b25e00,#f3a54a);--ambg:light-dark(#fff1dc,#3a2a14);--red:light-dark(#b3261e,#f08b84);--grn:light-dark(#1d6b45,#6fd19c);--grng:light-dark(#e0f3e8,#143324)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #4aa3df;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--navy);color:#fff;padding:18px 0 0}
+.hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hd img{width:72px;height:72px;border-radius:50%;background:#fff;padding:3px;flex:none}
+.hd h1{margin:0;font-size:clamp(24px,4vw,36px);line-height:1.05;font-weight:800}
+.hd p{margin:2px 0 0;opacity:.85;font-size:15px}
+.who{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.who button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;min-height:40px;padding:4px 12px;font-weight:700}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:18px;scrollbar-width:thin}
+.tab{flex:none;border:0;background:rgba(255,255,255,.12);color:#fff;padding:10px 16px 12px;border-radius:12px 12px 0 0;min-height:48px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tab small{font-weight:600;background:rgba(255,255,255,.18);border-radius:99px;padding:0 8px;font-size:13px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab[aria-selected=true] small{background:var(--sky)}
+
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:18px 0 6px}
+.bar h2{margin:0 auto 0 0;font-size:28px;line-height:1.1}
+.search{flex:1 1 260px;max-width:420px}
+.search input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px;font-size:16px}
+.btn{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px;font-weight:700;white-space:nowrap}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.del{color:var(--red);border-color:currentColor;background:transparent}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 4px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.sum b{display:block;font-size:clamp(24px,4vw,32px);line-height:1.1}
+.sum span{color:var(--mut);font-size:14px}
+.sum .a b{color:var(--amb)}.sum .r b{color:var(--red)}.sum .g b{color:var(--grn)}
+.note{color:var(--mut);font-size:14px;margin:6px 0}
+@media(max-width:600px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h2{width:100%}}
+
+.floor{margin:22px 0 0}
+.floor h3{margin:0 0 8px;font-size:19px;display:flex;gap:10px;align-items:baseline}
+.floor h3 small{color:var(--mut);font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th{text-align:start;font-size:13px;color:var(--mut);font-weight:700;padding:8px 12px;background:var(--sky)}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kno{font-weight:800;white-space:nowrap}
+.pill{display:inline-block;min-width:34px;text-align:center;border-radius:99px;padding:1px 10px;font-weight:700}
+.pill.g{background:var(--grng);color:var(--grn)}.pill.a{background:var(--ambg);color:var(--amb)}.pill.z{color:var(--mut)}
+tr.none td:first-child{box-shadow:inset 4px 0 var(--red)}
+.nt{font-size:14px;color:var(--mut)}
+.ed{border:0;background:transparent;color:var(--link);font-weight:700;min-height:44px;padding:0 8px}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:32px 20px;text-align:center;margin-top:14px}
+.empty h3{margin:0 0 6px;font-size:22px}
+@media(max-width:600px){
+ .kt thead{display:none}
+ .kt,.kt tbody{display:block;border:0;background:none;border-radius:0}
+ .kt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"no no ed" "rm rm rm" "bx st tt" "nt nt nt";gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+ .kt tr.none{border-inline-start:5px solid var(--red)}.kt tr.none td:first-child{box-shadow:none}
+ .kt td{border:0;padding:0;text-align:start}
+ .kt .cn{grid-area:no;align-self:center;font-size:15px}
+ .kt .ce{grid-area:ed;text-align:end}.kt .ed{min-height:36px;padding:0 4px}
+ .kt .cr{grid-area:rm;font-weight:700;font-size:17px;line-height:1.4}
+ .kt .cb{grid-area:bx}.kt .cs{grid-area:st}.kt .ct{grid-area:tt;font-size:20px;font-weight:800}
+ .kt .cb,.kt .cs,.kt .ct{text-align:center;background:var(--bg);border-radius:10px;padding:6px 4px;line-height:1.2}
+ .kt .cb::before,.kt .cs::before,.kt .ct::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px}
+ .kt .pill{min-width:0;padding:0;background:none;font-size:20px;font-weight:800}
+ .kt .cx{grid-area:nt;font-size:14px}.kt .cx:empty{display:none}
+}
+
+
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,20,35,.55)}
+.dlg{padding:20px}.dlg h3{margin:0 0 12px;font-size:22px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.f label{display:flex;flex-direction:column;font-size:14px;font-weight:700;gap:4px}
+.f .w{grid-column:1/-1}
+.f input,.f select,.f textarea{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px;font-weight:400}
+.step{display:flex;gap:6px}.step input{flex:1;text-align:center}.step button{width:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:20px;font-weight:700}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.acts .sp{margin-inline-start:auto}
+.meta{color:var(--mut);font-size:13px;margin-top:10px}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:1em;margin-top:8px}
+@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <img src="logo.jpg" alt="S.I.A. crest">
+   <div><h1>School Keys</h1><p>Sultan International Academy<br><span dir="rtl">أكاديمية سلطان الدولية</span></p></div>
+   <div class="who"><span id="whoName"></span><button id="inBtn">Editor sign-in</button><button id="outBtn" hidden>Sign out</button></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+ </div>
+</header>
+
+<main class="wrap" id="app">
+ <div class="bar">
+  <h2 id="title">All buildings</h2>
+  <div class="search"><input id="q" type="search" placeholder="Search room, key no., name…" aria-label="Search keys"></div>
+  <button class="btn" id="expBtn">Download Excel</button>
+  <button class="btn" id="impBtn" hidden>Import Excel</button>
+  <button class="btn pri" id="addBtn" hidden>+ Add key</button>
+ </div>
+ <div class="sum" id="sum"></div>
+ <p class="note" id="status">Loading keys…</p>
+ <div id="list"></div>
+</main>
+
+<dialog id="dlg"><form class="dlg" id="frm">
+ <h3 id="dT">Edit key</h3>
+ <div class="f">
+  <label>Building<select id="fB"></select></label>
+  <label>Key No.<input id="fNo" placeholder="e.g. k-101" dir="auto"></label>
+  <label>Floor<input id="fFl" list="floors" dir="auto" required></label>
+  <label>Total copies<input id="fT" type="number" min="0" inputmode="numeric"></label>
+  <label class="w">Room / Location<input id="fR" dir="auto" required></label>
+  <label>Copies in box<span class="step"><button type="button" data-s="fBx,-1">−</button><input id="fBx" type="number" min="0" inputmode="numeric"><button type="button" data-s="fBx,1">+</button></span></label>
+  <label>Copies with staff<span class="step"><button type="button" data-s="fSt,-1">−</button><input id="fSt" type="number" min="0" inputmode="numeric"><button type="button" data-s="fSt,1">+</button></span></label>
+  <label class="w">Notes (who has it, where it is)<textarea id="fN" rows="2" dir="auto"></textarea></label>
+ </div>
+ <datalist id="floors"></datalist>
+ <div class="meta" id="dM"></div>
+ <div class="err" id="dE"></div>
+ <div class="acts"><button type="button" class="btn del" id="dDel">Delete</button><button type="button" class="btn sp" id="dX">Cancel</button><button type="submit" class="btn pri" id="dS">Save</button></div>
+</form></dialog>
+
+<dialog id="imp"><div class="dlg">
+ <h3>Import Excel into <span id="iB"></span></h3>
+ <p class="note">Use a sheet with the columns: Key No., Floor, Room / Location, Total Copies, Copies in Box, Copies with Staff, Notes (English or Arabic headers both work).</p>
+ <div class="f"><label class="w">Excel file<input type="file" id="iF" accept=".xlsx,.xls,.csv"></label>
+ <label class="w" style="flex-direction:row;align-items:center;gap:10px;font-weight:600"><input type="checkbox" id="iR" style="min-height:0;width:22px;height:22px"> Replace the keys already in this building</label></div>
+ <p class="note" id="iP"></p>
+ <div class="err" id="iE"></div>
+ <div class="acts"><button type="button" class="btn sp" id="iX">Cancel</button><button type="button" class="btn pri" id="iGo" disabled>Import</button></div>
+</div></dialog>
+
+<dialog id="lg"><form class="dlg" id="lgF">
+ <h3>Editor sign-in</h3>
+ <p class="note">Only editors need this. Anyone with the link can view the keys.</p>
+ <div class="f"><label class="w">Your name<input id="lgN" autocomplete="name" required dir="auto"></label>
+ <label class="w">Editor password<input id="lgP" type="password" autocomplete="current-password" required></label></div>
+ <div class="err" id="lgErr"></div>
+ <div class="acts"><button type="button" class="btn sp" id="lgX">Cancel</button><button type="submit" class="btn pri" id="lgGo">Sign in</button></div>
+</form></dialog>
+
+<script>
+{
+/* ====== SETTINGS (already filled in for your repository) ====== */
+const GH_OWNER = "Hanin278";
+const GH_REPO = "School-keys";
+const GH_BRANCH = "main";
+const DATA_FILE = "keys.json";
+/* ============================================================== */
+
+const B=['25A','25B','15','6','10','12'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let keys=[],token=ls.get('sia-token'),myName=ls.get('sia-name')||'',canW=!!token,loaded=false,editId=null,parsed=null;
+let cur=ls.get('sia-b')||'all';if(cur!=='all'&&!B.includes(cur))cur='all';
+const tot=k=>k.total??((k.box||0)+(k.staff||0));
+const setStatus=t=>{$('status').textContent=t;$('status').hidden=!t};
+
+/* ---- GitHub storage ---- */
+const API=`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`;
+const hdr=()=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json'});
+const toB64=s=>{const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(r)};
+const fromB64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const pack=L=>'{"keys":[\n'+L.map(k=>JSON.stringify(k)).join(',\n')+'\n]}\n';
+async function readLatest(){
+ const r=await fetch(`${API}/contents/${DATA_FILE}?ref=${GH_BRANCH}&t=${Date.now()}`,{headers:hdr(),cache:'no-store'});
+ if(r.status===404)return{list:[],sha:null};
+ if(r.status===401||r.status===403)throw new Error('auth');
+ if(!r.ok)throw new Error('net');
+ const j=await r.json();return{list:JSON.parse(fromB64(j.content)).keys||[],sha:j.sha};
+}
+async function load(){
+ try{
+  if(token){keys=(await readLatest()).list}
+  else{const r=await fetch(DATA_FILE+'?t='+Date.now(),{cache:'no-store'});keys=r.ok?(await r.json()).keys||[]:[]}
+  loaded=true;setStatus('');render();
+ }catch(x){
+  if(x.message==='auth'){signOutLocal();setStatus('The editor password stopped working. Sign in again.');return load()}
+  setStatus('Could not load the keys. Check your internet connection.');
+ }
+}
+/* change = function(list) returning the new list; re-reads the latest file first so two editors don't overwrite each other */
+async function save(change,msg){
+ for(let t=0;t<3;t++){
+  const {list,sha}=await readLatest();
+  const next=change(list.map(k=>({...k})));
+  const body={message:msg+(myName?' — '+myName:''),content:toB64(pack(next)),branch:GH_BRANCH};if(sha)body.sha=sha;
+  const r=await fetch(`${API}/contents/${DATA_FILE}`,{method:'PUT',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.ok){keys=next;render();return}
+  if(r.status===401||r.status===403)throw new Error('auth');
+  if(r.status!==409&&r.status!==422)throw new Error('net');
+ }
+ throw new Error('busy');
+}
+const errText=x=>x.message==='auth'?'The editor password is not working. Sign out and sign in again.':x.message==='busy'?'Someone else is saving at the same moment. Try again.':'Could not save. Check your internet connection.';
+
+/* ---- view ---- */
+function tabs(){
+ $('tabs').innerHTML=['all',...B].map(b=>{const n=b==='all'?keys.length:keys.filter(k=>k.b===b).length;
+  return `<button class="tab" role="tab" data-b="${b}" aria-selected="${b===cur}">${b==='all'?'All':'Building '+b}<small>${loaded?n:'…'}</small></button>`}).join('');
+}
+function render(){
+ tabs();
+ $('title').textContent=cur==='all'?'All buildings':'Building '+cur;
+ $('impBtn').hidden=!canW||cur==='all';$('addBtn').hidden=!canW;
+ $('whoName').textContent=canW?myName:'';$('inBtn').hidden=canW;$('outBtn').hidden=!canW;
+ const q=$('q').value.trim().toLowerCase();
+ let L=keys.filter(k=>cur==='all'||k.b===cur);
+ const S={keys:L.length,box:0,staff:0,none:0};
+ L.forEach(k=>{S.box+=k.box||0;S.staff+=k.staff||0;if(!(k.box||0)&&!(k.staff||0))S.none++});
+ $('sum').innerHTML=`<div><b>${S.keys}</b><span>Doors / keys listed</span></div><div class="g"><b>${S.box}</b><span>Copies in the box</span></div><div class="a"><b>${S.staff}</b><span>Copies with staff</span></div><div class="r"><b>${S.none}</b><span>No copy found</span></div>`;
+ if(q)L=L.filter(k=>[k.no,k.floor,k.room,k.notes,'building '+k.b].join(' ').toLowerCase().includes(q));
+ if(!loaded)return;
+ if(!L.length){
+  const blank=!q&&cur!=='all';
+  $('list').innerHTML=`<div class="empty"><h3>${blank?'No keys in Building '+esc(cur)+' yet':(q?'No keys match':'No keys yet')}</h3><p class="note">${blank||!q?(canW?'Import the building\'s Excel sheet, or add keys one by one.':'Keys will appear here once an editor adds them.'):'Try another word, a room number or a key number.'}</p>${blank&&canW?'<button class="btn pri" data-act="imp">Import Excel</button> <button class="btn" data-act="add">+ Add key</button>':''}</div>`;
+  return;
+ }
+ const ord=[],G={};
+ L.sort((a,b)=>cur==='all'&&a.b!==b.b?B.indexOf(a.b)-B.indexOf(b.b):(a.o||0)-(b.o||0));
+ L.forEach(k=>{const g=(cur==='all'?'Building '+k.b+' · ':'')+(k.floor||'—');if(!G[g]){G[g]=[];ord.push(g)}G[g].push(k)});
+ $('list').innerHTML=ord.map(g=>`<section class="floor"><h3><span dir="auto">${esc(g)}</span><small>${G[g].length} doors</small></h3><table class="kt"><thead><tr><th>Key No.</th><th>Room / Location</th><th>In box</th><th>With staff</th><th>Total</th><th>Notes</th>${canW?'<th></th>':''}</tr></thead><tbody>${G[g].map(k=>{const none=!(k.box||0)&&!(k.staff||0);return `<tr class="${none?'none':''}"><td class="kno cn">${k.no?esc(k.no):'<span class="nt">No key no.</span>'}</td><td class="cr" dir="auto">${esc(k.room)}</td><td class="n cb" data-l="In box"><span class="pill ${k.box?'g':'z'}">${k.box||0}</span></td><td class="n cs" data-l="With staff"><span class="pill ${k.staff?'a':'z'}">${k.staff||0}</span></td><td class="n ct" data-l="Total">${tot(k)}</td><td class="nt cx" dir="auto">${esc(k.notes)}</td>${canW?`<td class="n ce"><button class="ed" data-e="${esc(k.id)}">Edit</button></td>`:''}</tr>`}).join('')}</tbody></table></section>`).join('');
+}
+$('tabs').onclick=e=>{const t=e.target.closest('.tab');if(!t)return;cur=t.dataset.b;ls.set('sia-b',cur);render()};
+$('q').oninput=render;
+document.body.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a)(a.dataset.act==='imp'?openImp:openEd)();const ed=e.target.closest('[data-e]');if(ed)openEd(ed.dataset.e)});
+
+/* ---- editor sign in ---- */
+const lg=$('lg');
+function signOutLocal(){token=null;canW=false;ls.set('sia-token',null);render()}
+$('inBtn').onclick=()=>{$('lgErr').textContent='';$('lgN').value=myName;$('lgP').value='';lg.showModal()};
+$('lgX').onclick=()=>lg.close();
+$('lgF').onsubmit=async e=>{
+ e.preventDefault();$('lgErr').textContent='';$('lgGo').disabled=true;
+ const p=$('lgP').value.trim();
+ try{
+  const r=await fetch(API,{headers:{Authorization:'Bearer '+p,Accept:'application/vnd.github+json'}});
+  const j=r.ok?await r.json():null;
+  if(!j||!(j.permissions&&j.permissions.push))throw 0;
+  token=p;myName=$('lgN').value.trim();canW=true;ls.set('sia-token',p);ls.set('sia-name',myName);lg.close();load();
+ }catch(x){$('lgErr').textContent='That editor password is not right.'}
+ $('lgGo').disabled=false;
+};
+$('outBtn').onclick=()=>{signOutLocal();load()};
+
+/* ---- edit dialog ---- */
+$('fB').innerHTML=B.map(b=>`<option value="${b}">Building ${b}</option>`).join('');
+const dlg=$('dlg');
+function openEd(id){
+ editId=id||null;const k=keys.find(x=>x.id===id)||{b:cur==='all'?B[0]:cur,box:1,staff:0};
+ $('dT').textContent=id?'Edit key':'Add a key';
+ $('fB').value=k.b;$('fNo').value=k.no||'';$('fFl').value=k.floor||'';$('fR').value=k.room||'';$('fT').value=k.total??'';$('fBx').value=k.box||0;$('fSt').value=k.staff||0;$('fN').value=k.notes||'';
+ $('dDel').hidden=!id;$('dDel').textContent='Delete';$('dE').textContent='';
+ $('dM').textContent=id&&k.at?'Last changed '+(k.by?'by '+k.by+' · ':'')+new Date(k.at).toLocaleString():'';
+ fillFloors();dlg.showModal();
+}
+function fillFloors(){const b=$('fB').value;$('floors').innerHTML=[...new Set(keys.filter(k=>k.b===b).map(k=>k.floor))].map(f=>`<option value="${esc(f)}">`).join('')}
+$('fB').onchange=fillFloors;
+dlg.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const[f,d]=x.dataset.s.split(',');const i=$(f);i.value=Math.max(0,(+i.value||0)+ +d)});
+$('dX').onclick=()=>dlg.close();
+const num=v=>v===''?null:Math.max(0,parseInt(v,10)||0);
+const maxO=(L,b)=>Math.max(0,...L.filter(k=>k.b===b).map(k=>k.o||0));
+$('frm').onsubmit=async e=>{
+ e.preventDefault();
+ const d={b:$('fB').value,no:$('fNo').value.trim(),floor:$('fFl').value.trim(),room:$('fR').value.trim(),total:num($('fT').value),box:num($('fBx').value)||0,staff:num($('fSt').value)||0,notes:$('fN').value.trim(),by:myName,at:Date.now()};
+ if(!d.room||!d.floor){$('dE').textContent='Floor and room are needed.';return}
+ const id=editId||d.b+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ $('dS').disabled=true;$('dE').textContent='Saving…';
+ try{
+  await save(L=>{const i=L.findIndex(k=>k.id===id);const old=L[i];d.id=id;d.o=old&&old.b===d.b?old.o:maxO(L,d.b)+1;if(i>=0)L[i]=d;else L.push(d);return L},(editId?'Update ':'Add ')+'key '+(d.no||d.room)+' (Building '+d.b+')');
+  dlg.close();
+ }catch(x){$('dE').textContent=errText(x)}
+ $('dS').disabled=false;
+};
+$('dDel').onclick=async()=>{
+ if($('dDel').textContent==='Delete'){$('dDel').textContent='Tap again to delete';return}
+ $('dE').textContent='Deleting…';
+ try{const k=keys.find(x=>x.id===editId);await save(L=>L.filter(x=>x.id!==editId),'Delete key '+(k?.no||k?.room||''));dlg.close()}catch(x){$('dE').textContent=errText(x)}
+};
+$('addBtn').onclick=()=>openEd();
+
+/* ---- Excel import / export ---- */
+let xlsxP=null;
+const loadX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=no;document.head.appendChild(s)}));
+const imp=$('imp');
+function openImp(){parsed=null;$('iB').textContent='Building '+cur;$('iF').value='';$('iR').checked=false;$('iP').textContent='';$('iE').textContent='';$('iGo').disabled=true;imp.showModal()}
+$('impBtn').onclick=openImp;$('iX').onclick=()=>imp.close();
+$('iF').onchange=async()=>{
+ const f=$('iF').files[0];if(!f)return;$('iE').textContent='';$('iP').textContent='Reading…';
+ try{
+  const X=await loadX(),wb=X.read(await f.arrayBuffer());let rows=[];
+  for(const n of wb.SheetNames){const r=X.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:null});const hi=r.findIndex(x=>/floor|الدور/i.test(String(x[1]??'')));if(hi<0)continue;
+   const body=r.slice(hi+1).filter(x=>x[2]&&!/الغرفة أو المكان/.test(String(x[2])));
+   const filled=body.filter(x=>x[0]!=null||x[4]!=null||x[5]!=null||x[6]!=null).length;
+   if(!rows.length||filled>rows.filled){rows=body;rows.filled=filled}}
+  if(!rows.length)throw 0;
+  const ni=v=>{const n=parseInt(v,10);return isNaN(n)?null:Math.max(0,n)};
+  parsed=rows.map(x=>({no:[null,0,'0'].includes(x[0])?'':String(x[0]).trim(),floor:String(x[1]??'').trim(),room:String(x[2]).replace(/\s+/g,' ').trim(),total:ni(x[3]),box:ni(x[4])||0,staff:ni(x[5])||0,notes:String(x[6]??'').trim()}));
+  $('iP').textContent=`Found ${parsed.length} keys. First: ${parsed[0].room}`;$('iGo').disabled=false;
+ }catch(x){$('iP').textContent='';$('iE').textContent='Could not find a key table in this file. Check that column B is "Floor" and column C is the room.'}
+};
+$('iGo').onclick=async()=>{
+ if(!parsed)return;$('iGo').disabled=true;const b=cur,rep=$('iR').checked;$('iP').textContent='Saving…';
+ try{
+  const base=Date.now().toString(36);
+  await save(L=>{if(rep)L=L.filter(k=>k.b!==b);let o=maxO(L,b);return L.concat(parsed.map((p,i)=>({id:b+'-'+base+'-'+i,b,o:++o,...p,by:myName,at:Date.now()})))},'Import Excel into Building '+b);
+  imp.close();
+ }catch(x){$('iE').textContent=errText(x);$('iGo').disabled=false}
+};
+$('expBtn').onclick=async()=>{
+ try{
+  const X=await loadX(),wb=X.utils.book_new();
+  for(const b of (cur==='all'?B:[cur])){
+   const L=keys.filter(k=>k.b===b).sort((x,y)=>(x.o||0)-(y.o||0));
+   const ws=X.utils.aoa_to_sheet([['Building '+b],['Sultan International Academy'],['Key No.','Floor','Room / Location','Total Copies','Copies in Box','Copies with Staff','Notes'],...L.map(k=>[k.no,k.floor,k.room,tot(k),k.box||0,k.staff||0,k.notes])]);
+   ws['!cols']=[{wch:10},{wch:14},{wch:44},{wch:12},{wch:13},{wch:16},{wch:44}];
+   X.utils.book_append_sheet(wb,ws,'Building '+b);
+  }
+  X.writeFile(wb,(cur==='all'?'School keys - all buildings':'School keys - Building '+cur)+'.xlsx');
+ }catch(x){setStatus('Could not make the Excel file. Check your connection and try again.')}
+};
+
+/* ---- start ---- */
+render();load();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loaded)load()});
+
+}
+</script>
+</body>
+</html>
